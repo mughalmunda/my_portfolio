@@ -1,13 +1,18 @@
-# Base image - Official Apache
-FROM httpd:2.4
+# By Mehmood Ashraf DevOps Engineer
 
-# Remove default content (optional)
-RUN rm -rf /usr/local/apache2/htdocs/*
 
-# Copy all website files into Apache web root
-COPY . /usr/local/apache2/htdocs/
+# Base image: lightweight nginx
+FROM nginx:alpine
 
-# Expose standard web ports
+# Remove default nginx static content
+RUN rm -rf /usr/share/nginx/html/*
+
+# Copy your website files to nginx web root
+COPY . /usr/share/nginx/html/
+
+# Expose port 80 for HTTP and 443 for HTTPS
 EXPOSE 80 443
 
+# Start nginx server (default)
+CMD ["nginx", "-g", "daemon off;"]
 
