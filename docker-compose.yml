@@ -3,7 +3,7 @@ version: "3.8"
 services:
   web:
     build: .
-    container_name: my-nginx-web
+    container_name: my-portfolio-web
     ports:
       - "80:80"
       - "443:443"
