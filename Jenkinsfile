@@ -19,7 +19,7 @@ pipeline {
             steps {
                 script {
                     // Docker image build kare
-                    sh "docker-compose -f ${DOCKER_COMPOSE_FILE} build"
+                    sh "docker-compose -f ${DOCKER_COMPOSE_FILE} up -d"
                 }
             }
         }
